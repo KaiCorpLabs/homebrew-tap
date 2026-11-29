@@ -58,6 +58,7 @@ brew uninstall --zap --cask <cask>    # además borra sus datos locales, si la r
 |------|-----|-------------|------------|
 | `arveil` | Arveil | Mensajería cifrada de extremo a extremo para tu familia, con tu propio servidor | 12 (Monterey) |
 | `openward` | OpenWard | Cliente SSH de código abierto con SFTP, túneles, paneles y snippets | 13 (Ventura) |
+| `keepalive` | Keepalive | Icono de barra de menús que evita que Teams te ponga ausente y que el Mac se duerma | 14 (Sonoma) |
 
 ## Añadir una app nueva al tap
 
@@ -125,5 +126,27 @@ brew install --cask openward
   `~/Library/Application Support/dev.openward.OpenWard`, sin contraseñas ni
   claves privadas. `brew uninstall` los conserva y `--zap` los borra. Ninguno
   de los dos toca `~/.ssh`.
+- Va firmada ad hoc y sin notarizar: la primera apertura de cada versión pide
+  "Open Anyway".
+
+## Keepalive
+
+Icono de barra de menús: un clic activa o desactiva el modo "anti ausencia".
+Mientras está activo, el Mac no se duerme ni bloquea la pantalla, y Teams (o
+Slack, Zoom…) no te pone en "Ausente". Clic derecho: activar durante un tiempo,
+abrir al iniciar sesión, salir.
+
+```sh
+brew tap kaicorplabs/tap
+brew trust kaicorplabs/tap
+brew install --cask keepalive
+```
+
+- **Permiso de Accesibilidad:** imprescindible para que Teams no te ponga en
+  amarillo (Keepalive simula un movimiento de ratón de 0 px cuando llevas un
+  minuto sin tocar nada). La primera vez que lo activas, macOS te lo pide.
+- **Tras cada `brew upgrade --cask keepalive`** ese permiso deja de valer aunque
+  siga activado (firma ad hoc): quita Keepalive de la lista con «–» y añádelo de
+  nuevo.
 - Va firmada ad hoc y sin notarizar: la primera apertura de cada versión pide
   "Open Anyway".
