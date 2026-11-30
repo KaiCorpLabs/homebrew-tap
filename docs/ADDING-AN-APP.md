@@ -34,8 +34,9 @@ Edita `Casks/miapp.rb` y sustituye los `{{...}}`:
 
 - `{{CASK}}` → token en minúsculas, p. ej. `miapp` (¡en dos sitios: `cask "..."` y el regex de livecheck!)
 - `{{APP_NAME}}` → nombre del `.app`, p. ej. `MiApp`
-- `{{DESC}}` → descripción corta (sin punto final, en minúscula inicial; es la convención de Homebrew)
-- `{{REPO}}` → nombre del repo privado de la app en KaiCorpLabs
+- `{{DESC}}` → descripción corta: **mayúscula inicial**, sin punto final, como
+  mucho 80 caracteres, sin nombrar la plataforma ("Mac", "macOS") ni la propia app
+  y sin empezar por artículo. `brew style` lo comprueba.
 - `depends_on macos:` → versión mínima real de la app
 - rutas de `zap` → dónde guarda datos la app en `~/Library`
 
@@ -117,11 +118,18 @@ Añade la fila de tu app a la tabla "Apps disponibles" del [README](../README.md
 ## Publicar una versión nueva de una app existente
 
 1. Sube `MARKETING_VERSION` (y `BUILD_NUMBER`) en el `version.env` de la app.
-2. Commit y push a `main` → el workflow publica la versión.
+2. Commit y push a `main` → el workflow publica la versión (o, a mano,
+   `Scripts/release.sh` desde el repo de la app).
 
 No toques `sha256` a mano: lo recalcula el proceso. Un push sin subir la versión
-no republica (una guarda comprueba si la etiqueta ya existe). Todo es idempotente:
-si algo falla a medias, relanza (usa `gh release ... --clobber`).
+no republica (una guarda comprueba si la etiqueta ya existe).
+
+Si algo falla a medias, relanza. Ojo con el `release.sh` de DiskShelf (y sus
+copias): sube el zip con `--clobber` aunque el cask ya apunte a esa versión, y
+como el zip cambia en cada build, el cask puede quedarse con un `sha256` que ya
+no corresponde. El de Keepalive
+(`Scripts/release.sh --dry-run` para probar) no toca una versión que el cask ya
+anuncia salvo con `--force`, y comprueba el zip subido antes de bumpear el cask.
 
 ## Notas
 
