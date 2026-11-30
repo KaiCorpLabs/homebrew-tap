@@ -8,7 +8,7 @@ cask "keepalive" do
   # tap (keepalive-v<version>), published by Scripts/release.sh in that repo.
   url "https://github.com/KaiCorpLabs/homebrew-tap/releases/download/keepalive-v#{version}/Keepalive-#{version}.zip"
   name "Keepalive"
-  desc "Icono de barra de menús que evita que Teams te ponga ausente y que el Mac se duerma"
+  desc "Evita que Teams te ponga en Ausente y que el equipo se suspenda"
   homepage "https://github.com/KaiCorpLabs/homebrew-tap#keepalive"
 
   livecheck do
@@ -23,9 +23,7 @@ cask "keepalive" do
 
   uninstall quit: "com.ulzuhan.keepalive"
 
-  zap trash: [
-    "~/Library/Preferences/com.ulzuhan.keepalive.plist",
-  ]
+  zap trash: "~/Library/Preferences/com.ulzuhan.keepalive.plist"
 
   caveats <<~EOS
     Keepalive va firmada ad hoc, sin Developer ID ni notarización. La primera

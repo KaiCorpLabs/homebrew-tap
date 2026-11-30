@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Plantilla de cask para una app nueva de KaiCorpLabs.
 #
 # Cómo usarla:
@@ -16,11 +18,13 @@ cask "{{CASK}}" do
   version "0.0.0"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
 
-  url "https://github.com/KaiCorpLabs/homebrew-tap/releases/download/{{CASK}}-v#{version}/{{APP_NAME}}-#{version}.zip",
-      verified: "github.com/KaiCorpLabs/homebrew-tap/"
+  # El repo de la app es privado: cada build es una release de este tap
+  # ({{CASK}}-v<version>), publicada por Scripts/release.sh desde ese repo.
+  url "https://github.com/KaiCorpLabs/homebrew-tap/releases/download/{{CASK}}-v#{version}/{{APP_NAME}}-#{version}.zip"
   name "{{APP_NAME}}"
   desc "{{DESC}}"
-  homepage "https://github.com/KaiCorpLabs/{{REPO}}"
+  # El repo de la app es privado: la portada pública es su sección en el README del tap.
+  homepage "https://github.com/KaiCorpLabs/homebrew-tap#{{CASK}}"
 
   livecheck do
     url "https://github.com/KaiCorpLabs/homebrew-tap.git"
@@ -32,7 +36,6 @@ cask "{{CASK}}" do
 
   app "{{APP_NAME}}.app"
 
-  zap trash: [
-    "~/Library/Application Support/{{APP_NAME}}",
-  ]
+  # Una sola ruta va como cadena; varias, como array.
+  zap trash: "~/Library/Application Support/{{APP_NAME}}"
 end
