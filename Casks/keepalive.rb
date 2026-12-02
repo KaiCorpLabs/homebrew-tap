@@ -26,13 +26,15 @@ cask "keepalive" do
   zap trash: "~/Library/Preferences/com.ulzuhan.keepalive.plist"
 
   caveats <<~EOS
-    Keepalive va firmada ad hoc, sin Developer ID ni notarización. La primera
+    Keepalive va firmada ad-hoc, sin Developer ID ni notarización. La primera
     vez que abres cada versión, macOS la bloquea: ábrela y luego ve a
-    Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente».
+    Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente»
+    (o en terminal: xattr -dr com.apple.quarantine /Applications/Keepalive.app).
 
     Para que Teams no te ponga en "Ausente", Keepalive necesita el permiso de
-    Accesibilidad (Ajustes del Sistema → Privacidad y seguridad →
-    Accesibilidad). Tras cada actualización ese permiso deja de valer aunque
-    siga activado: quita Keepalive de la lista con «–» y vuelve a añadirlo.
+    Accesibilidad (Ajustes del Sistema → Privacidad y seguridad → Accesibilidad).
+    Tras cada actualización ese permiso deja de valer aunque siga activado:
+    quita Keepalive con «–», vuelve a añadir /Applications/Keepalive.app y
+    reinicia la app (la propia app incluye un asistente paso a paso).
   EOS
 end
