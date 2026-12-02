@@ -133,8 +133,9 @@ brew install --cask openward
 
 Icono de barra de menús: un clic activa o desactiva el modo "anti ausencia".
 Mientras está activo, el Mac no se duerme ni bloquea la pantalla, y Teams (o
-Slack, Zoom…) no te pone en "Ausente". Clic derecho: activar durante un tiempo,
-abrir al iniciar sesión, salir.
+Slack, Zoom…) no te pone en "Ausente". Clic derecho (o ⌃/⌥ + clic):
+temporizador, abrir al iniciar sesión, activar al abrir, pausar con batería baja,
+guía de permisos y salir.
 
 ```sh
 brew tap kaicorplabs/tap
@@ -144,9 +145,11 @@ brew install --cask keepalive
 
 - **Permiso de Accesibilidad:** imprescindible para que Teams no te ponga en
   amarillo (Keepalive simula un movimiento de ratón de 0 px cuando llevas un
-  minuto sin tocar nada). La primera vez que lo activas, macOS te lo pide.
+  minuto sin tocar nada). Incluye un asistente integrado paso a paso.
 - **Tras cada `brew upgrade --cask keepalive`** ese permiso deja de valer aunque
-  siga activado (firma ad hoc): quita Keepalive de la lista con «–» y añádelo de
-  nuevo.
-- Va firmada ad hoc y sin notarizar: la primera apertura de cada versión pide
-  "Open Anyway".
+  siga activado (firma ad-hoc): el asistente integrado te guía para quitar
+  Keepalive con «–», añadir `/Applications/Keepalive.app` de nuevo y reiniciar
+  la app en un clic.
+- Va firmada ad-hoc y sin notarizar: la primera apertura de cada versión pide
+  *Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente»* (o
+  `xattr -dr com.apple.quarantine /Applications/Keepalive.app`).
