@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "openward" do
-  version "0.4.0-beta.2"
-  sha256 "2168e2a6b748dc7661cd67a51474bf3b67900dfadd98b8febf2a30f4719f07c9"
+  version "0.4.0-beta.3"
+  sha256 "b68ca34bb6b121e32c23d03dfc1196c62ccb135da0a1c72f2a64a65b63290100"
 
   # While the OpenWard repository is private, Homebrew cannot download its
   # releases, so each package is also a release of this tap
