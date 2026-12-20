@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 cask "keepalive" do
-  version "0.1.5"
-  sha256 "9c449d1a920d017a752c0fee0c7ed53ab98f722e6401e686da894f4dc02b1012"
+  version "0.9.0"
+  sha256 "c57ae18a2b44dfa2f47f10e50476f198413ceeb91d4b38d8eabe19dced4fe510"
 
   # The Keepalive repository is private, so each build is a release of this
   # tap (keepalive-v<version>), published by Scripts/release.sh in that repo.
   url "https://github.com/KaiCorpLabs/homebrew-tap/releases/download/keepalive-v#{version}/Keepalive-#{version}.zip"
   name "Keepalive"
-  desc "Evita que Teams te ponga en Ausente y que el equipo se suspenda"
+  desc "Mantiene despierto el Mac con temporizador y actividad local opcional"
   homepage "https://github.com/KaiCorpLabs/homebrew-tap#keepalive"
 
   livecheck do
@@ -23,18 +23,18 @@ cask "keepalive" do
 
   uninstall quit: "com.ulzuhan.keepalive"
 
-  zap trash: "~/Library/Preferences/com.ulzuhan.keepalive.plist"
+  zap trash: [
+    "~/Library/Application Support/com.ulzuhan.keepalive",
+    "~/Library/Preferences/com.ulzuhan.keepalive.plist",
+  ]
 
   caveats <<~EOS
-    Keepalive va firmada ad-hoc, sin Developer ID ni notarización. La primera
-    vez que abres cada versión, macOS la bloquea: ábrela y luego ve a
-    Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente»
-    (o en terminal: xattr -dr com.apple.quarantine /Applications/Keepalive.app).
+    Keepalive tiene firma ad hoc y se distribuye sin notarizar. Si macOS
+    solicita confirmación, revisa la procedencia antes de autorizar la app
+    en Ajustes del Sistema → Privacidad y seguridad.
 
-    Para que Teams no te ponga en "Ausente", Keepalive necesita el permiso de
-    Accesibilidad (Ajustes del Sistema → Privacidad y seguridad → Accesibilidad).
-    Tras cada actualización ese permiso deja de valer aunque siga activado:
-    quita Keepalive con «–», vuelve a añadir /Applications/Keepalive.app y
-    reinicia la app (la propia app incluye un asistente paso a paso).
+    El modo básico y Descargas funcionan sin Accesibilidad. Solo hace falta
+    concederla para la actividad local. La presencia en Teams depende del
+    servicio. Si el permiso cambia tras actualizar, consulta la guía de la taza.
   EOS
 end

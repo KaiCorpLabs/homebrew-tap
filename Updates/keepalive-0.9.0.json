@@ -1,0 +1,8 @@
+{
+  "build" : 8,
+  "caskSHA256" : "559ff5dd7a81fe128a9642ce926360afd1fc462885e08b208a961408aca0787f",
+  "commit" : "706b317",
+  "sha256" : "c57ae18a2b44dfa2f47f10e50476f198413ceeb91d4b38d8eabe19dced4fe510",
+  "signature" : "Qn+CVd/RLBW2JWeLUgYKMdXpJxP1VCryQIBaT/U6nv5rSp4snFBn1Yr9YQhdacbJjFBBfJRvkdqpwyVQGyV4BQ==",
+  "version" : "0.9.0"
+}

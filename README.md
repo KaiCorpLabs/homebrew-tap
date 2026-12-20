@@ -58,7 +58,7 @@ brew uninstall --zap --cask <cask>    # además borra sus datos locales, si la r
 |------|-----|-------------|------------|
 | `arveil` | Arveil | Mensajería cifrada de extremo a extremo para tu familia, con tu propio servidor | 12 (Monterey) |
 | `openward` | OpenWard | Cliente SSH de código abierto con SFTP, túneles, paneles y snippets | 13 (Ventura) |
-| `keepalive` | Keepalive | Icono de barra de menús que evita que Teams te ponga ausente y que el Mac se duerma | 14 (Sonoma) |
+| `keepalive` | Keepalive | Mantiene despierto el Mac con temporizador y actividad local opcional | 14 (Sonoma) |
 
 ## Añadir una app nueva al tap
 
@@ -131,11 +131,10 @@ brew install --cask openward
 
 ## Keepalive
 
-Icono de barra de menús: un clic activa o desactiva el modo "anti ausencia".
-Mientras está activo, el Mac no se duerme ni bloquea la pantalla, y Teams (o
-Slack, Zoom…) no te pone en "Ausente". Clic derecho (o ⌃/⌥ + clic):
-temporizador, abrir al iniciar sesión, activar al abrir, pausar con batería baja,
-guía de permisos y salir.
+Mantiene el Mac y la pantalla despiertos durante el tiempo elegido. En el
+modo Descargas la pantalla puede apagarse. Un clic activa o desactiva la
+sesión. El clic derecho abre los modos, horarios, reglas por aplicación
+o pantalla externa, temporizadores y preferencias.
 
 ```sh
 brew tap kaicorplabs/tap
@@ -143,13 +142,12 @@ brew trust kaicorplabs/tap
 brew install --cask keepalive
 ```
 
-- **Permiso de Accesibilidad:** imprescindible para que Teams no te ponga en
-  amarillo (Keepalive simula un movimiento de ratón de 0 px cuando llevas un
-  minuto sin tocar nada). Incluye un asistente integrado paso a paso.
-- **Tras cada `brew upgrade --cask keepalive`** ese permiso deja de valer aunque
-  siga activado (firma ad-hoc): el asistente integrado te guía para quitar
-  Keepalive con «–», añadir `/Applications/Keepalive.app` de nuevo y reiniciar
-  la app en un clic.
-- Va firmada ad-hoc y sin notarizar: la primera apertura de cada versión pide
-  *Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente»* (o
-  `xattr -dr com.apple.quarantine /Applications/Keepalive.app`).
+Solo la actividad local opcional necesita Accesibilidad. Envía un movimiento
+de ratón de 0 px tras un minuto de inactividad. La presencia que muestran
+Teams y otros servicios depende de cada aplicación.
+
+Para actualizar, usa «Buscar actualizaciones…» en la taza o
+`brew update && brew upgrade --cask keepalive`. La app verifica la firma
+de la publicación y usa Homebrew si se instaló por este canal. La consulta
+diaria es opcional. La firma de la actualización es independiente de la
+firma ad hoc de macOS. Esta versión sigue sin notarizar.
