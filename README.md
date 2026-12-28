@@ -132,9 +132,9 @@ brew install --cask openward
 ## Keepalive
 
 Mantiene el Mac y la pantalla despiertos durante el tiempo elegido. En el
-modo Descargas la pantalla puede apagarse. Un clic activa o desactiva la
-sesión. El clic derecho abre los modos, horarios, reglas por aplicación
-o pantalla externa, temporizadores y preferencias.
+modo Descargas la pantalla puede apagarse. Un clic inicia o detiene la
+sesión. **⌥ + clic** abre el panel para ver la cuenta atrás, elegir la
+duración y configurar horarios y reglas. El clic derecho abre el menú clásico.
 
 ```sh
 brew tap kaicorplabs/tap

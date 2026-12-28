@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "keepalive" do
-  version "0.9.0"
-  sha256 "c57ae18a2b44dfa2f47f10e50476f198413ceeb91d4b38d8eabe19dced4fe510"
+  version "0.10.0"
+  sha256 "74bac81f464e6fd3de692a52ed14a8ceee8bc9875f7a921a4a2e5f339a90e948"
 
   # The Keepalive repository is private, so each build is a release of this
   # tap (keepalive-v<version>), published by Scripts/release.sh in that repo.
