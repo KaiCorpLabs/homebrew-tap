@@ -1,18 +1,17 @@
 # frozen_string_literal: true
 
 cask "keepalive" do
-  version "0.10.0"
-  sha256 "74bac81f464e6fd3de692a52ed14a8ceee8bc9875f7a921a4a2e5f339a90e948"
+  version "0.11.0"
+  sha256 "be3b316e1d4d78cdb89d0aa20b995c287a56dc24ccb9f014adea3a42ad62d399"
 
-  # The Keepalive repository is private, so each build is a release of this
-  # tap (keepalive-v<version>), published by Scripts/release.sh in that repo.
-  url "https://github.com/KaiCorpLabs/homebrew-tap/releases/download/keepalive-v#{version}/Keepalive-#{version}.zip"
+  # Keepalive's source is private. Public builds are releases of the Hesperia Labs tap.
+  url "https://github.com/hesperialabs/homebrew-tap/releases/download/keepalive-v#{version}/Keepalive-#{version}.zip"
   name "Keepalive"
-  desc "Mantiene despierto el Mac con temporizador y actividad local opcional"
-  homepage "https://github.com/KaiCorpLabs/homebrew-tap#keepalive"
+  desc "Menu bar utility to keep your Mac awake on a timer or schedule"
+  homepage "https://github.com/hesperialabs/homebrew-tap#keepalive"
 
   livecheck do
-    url "https://github.com/KaiCorpLabs/homebrew-tap.git"
+    url "https://github.com/hesperialabs/homebrew-tap.git"
     regex(/^keepalive[-_]v?(\d+(?:\.\d+)+)$/i)
     strategy :git
   end
@@ -36,5 +35,8 @@ cask "keepalive" do
     El modo básico y Descargas funcionan sin Accesibilidad. Solo hace falta
     concederla para la actividad local. La presencia en Teams depende del
     servicio. Si el permiso cambia tras actualizar, consulta la guía de la taza.
+
+    Si instalaste Keepalive desde KaiCorpLabs, elige «Buscar actualizaciones…»
+    en la taza para ver cómo pasar al tap de Hesperia Labs.
   EOS
 end

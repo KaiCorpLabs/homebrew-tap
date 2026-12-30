@@ -58,7 +58,7 @@ brew uninstall --zap --cask <cask>    # además borra sus datos locales, si la r
 |------|-----|-------------|------------|
 | `arveil` | Arveil | Mensajería cifrada de extremo a extremo para tu familia, con tu propio servidor | 12 (Monterey) |
 | `openward` | OpenWard | Cliente SSH de código abierto con SFTP, túneles, paneles y snippets | 13 (Ventura) |
-| `keepalive` | Keepalive | Mantiene despierto el Mac con temporizador y actividad local opcional | 14 (Sonoma) |
+| `keepalive` | Keepalive | [Migración a Hesperia Labs](#keepalive) | 14 (Sonoma) |
 
 ## Añadir una app nueva al tap
 
@@ -131,23 +131,21 @@ brew install --cask openward
 
 ## Keepalive
 
-Mantiene el Mac y la pantalla despiertos durante el tiempo elegido. En el
-modo Descargas la pantalla puede apagarse. Un clic inicia o detiene la
-sesión. **⌥ + clic** abre el panel para ver la cuenta atrás, elegir la
-duración y configurar horarios y reglas. El clic derecho abre el menú clásico.
+Keepalive se distribuye ahora desde [Hesperia Labs](https://github.com/hesperialabs/homebrew-tap#keepalive).
+La 0.11.0 es la última versión de transición de este tap. Si instalaste el ZIP
+directamente, elige **Buscar actualizaciones…** en la taza para actualizarlo.
+
+Para instalaciones nuevas, usa `brew install --cask hesperialabs/tap/keepalive`.
+Si Homebrew todavía gestiona tu copia desde KaiCorpLabs, termina la sesión y
+revisa la [receta de Hesperia Labs](https://github.com/hesperialabs/homebrew-tap/blob/main/Casks/keepalive.rb)
+antes de cambiar de tap. La reinstalación conserva las preferencias.
 
 ```sh
-brew tap kaicorplabs/tap
-brew trust kaicorplabs/tap
-brew install --cask keepalive
+brew tap hesperialabs/tap
+brew update
+brew trust --cask hesperialabs/tap/keepalive
+brew reinstall --cask hesperialabs/tap/keepalive
 ```
 
-Solo la actividad local opcional necesita Accesibilidad. Envía un movimiento
-de ratón de 0 px tras un minuto de inactividad. La presencia que muestran
-Teams y otros servicios depende de cada aplicación.
-
-Para actualizar, usa «Buscar actualizaciones…» en la taza o
-`brew update && brew upgrade --cask keepalive`. La app verifica la firma
-de la publicación y usa Homebrew si se instaló por este canal. La consulta
-diaria es opcional. La firma de la actualización es independiente de la
-firma ad hoc de macOS. Esta versión sigue sin notarizar.
+Puedes mantener el tap de KaiCorpLabs para las demás apps. Keepalive requiere
+macOS 14 o posterior y se distribuye con firma ad hoc, sin notarización.
